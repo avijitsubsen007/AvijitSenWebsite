@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avijit Sen — Cybersecurity Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d13;
+    --surface: #111620;
+    --surface2: #181e2c;
+    --accent: #00f5c4;
+    --accent2: #0ea5e9;
+    --accent3: #7c3aed;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: rgba(0,245,196,0.12);
+    --glow: 0 0 30px rgba(0,245,196,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,196,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,196,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,13,19,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Space Mono', monospace; font-size: 1rem; color: var(--accent); text-decoration: none; letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden; gap: 3rem;
+  }
+  .hero-glow { position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,245,196,0.07) 0%, transparent 70%); top: 5%; right: 0%; pointer-events: none; animation: pulse 6s ease-in-out infinite; }
+  .hero-glow2 { position: absolute; width: 350px; height: 350px; background: radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%); bottom: 10%; left: 5%; pointer-events: none; animation: pulse 8s ease-in-out infinite reverse; }
+  @keyframes pulse { 0%,100%{opacity:.6;transform:scale(1)} 50%{opacity:1;transform:scale(1.1)} }
+
+  .hero-content { position: relative; z-index: 1; }
+  .hero-tag { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-tag::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
+
+  h1 { font-size: clamp(2rem, 4.5vw, 3.8rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+  h1 .name-main { color: var(--text); display: block; }
+  h1 .name-accent { color: var(--accent); display: block; }
+
+  .hero-bio { font-size: 0.95rem; color: var(--muted); max-width: 480px; line-height: 1.75; margin-bottom: 2rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn { padding: 0.75rem 1.75rem; border-radius: 4px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: all 0.2s; font-family: 'Space Mono', monospace; }
+  .btn-primary { background: var(--accent); color: #000; border: 2px solid var(--accent); }
+  .btn-primary:hover { background: transparent; color: var(--accent); box-shadow: var(--glow); }
+  .btn-secondary { background: transparent; color: var(--text); border: 2px solid rgba(255,255,255,0.15); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+  .stat-number { font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.25rem; font-family: 'Space Mono', monospace; }
+
+  /* TERMINAL */
+  .hero-visual { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; }
+  .hack-scene { width: 100%; max-width: 480px; position: relative; }
+
+  .terminal-window {
+    background: #0d1117;
+    border: 1px solid rgba(0,245,196,0.25);
+    border-radius: 10px; overflow: hidden;
+    box-shadow: 0 0 60px rgba(0,245,196,0.1), 0 0 120px rgba(0,245,196,0.05);
+    animation: floatUp 4s ease-in-out infinite;
+  }
+  @keyframes floatUp { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+  .terminal-bar { background: #1a2030; padding: 0.6rem 1rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid rgba(0,245,196,0.1); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r{background:#ff5f57} .dot-y{background:#febc2e} .dot-g{background:#28c840}
+  .terminal-title { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--muted); margin-left: 0.5rem; }
+  .terminal-body { padding: 1.25rem; font-family: 'Space Mono', monospace; font-size: 0.72rem; line-height: 2; min-height: 240px; }
+
+  .t-line{display:block;color:#64748b}
+  .t-prompt{color:var(--accent)}
+  .t-cmd{color:#e2e8f0}
+  .t-ok{color:#28c840}
+  .t-warn{color:#febc2e}
+  .t-info{color:var(--accent2)}
+  .t-cursor{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:middle;animation:blink .8s step-end infinite;margin-left:2px}
+  @keyframes blink{50%{opacity:0}}
+
+  .badge { position: absolute; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.9rem; font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--accent); backdrop-filter: blur(8px); white-space: nowrap; animation: floatUp 4s ease-in-out infinite; }
+  .badge-1 { top: -18px; right: 20px; animation-delay: .5s; border-color: rgba(0,245,196,.3); }
+  .badge-2 { bottom: -16px; left: 10px; animation-delay: 1.5s; color: var(--accent3); border-color: rgba(124,58,237,.3); }
+  .badge-3 { top: 40%; right: -20px; animation-delay: 1s; color: var(--accent2); border-color: rgba(14,165,233,.3); }
+
+  /* SECTIONS */
+  section { padding: 5.5rem 4rem; position: relative; z-index: 1; }
+  .section-tag { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-tag::before { content: ''; width: 25px; height: 1px; background: var(--accent); }
+  .section-title { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 2.5rem; }
+
+  /* SKILLS */
+  #skills { background: var(--surface); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .skill-card { background: var(--surface2); padding: 1.5rem; transition: background 0.2s; position: relative; }
+  .skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); opacity: 0; transition: opacity 0.2s; }
+  .skill-card:hover { background: rgba(0,245,196,.04); }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-icon { font-size: 1.3rem; margin-bottom: 0.6rem; }
+  .skill-name { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
+  .timeline-item { position: relative; margin-bottom: 3rem; padding-left: 2rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -2rem; top: 0.35rem; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .timeline-date { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .timeline-role { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 0.2rem; }
+  .timeline-org { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.9rem; font-family: 'Space Mono', monospace; }
+  .timeline-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .timeline-list li { font-size: 0.88rem; color: #94a3b8; padding-left: 1.25rem; position: relative; line-height: 1.6; }
+  .timeline-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: .75rem; }
+
+  /* PROJECTS */
+  #projects { background: var(--bg); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; transition: all .2s; position: relative; overflow: hidden; }
+  .project-card::after { content: ''; position: absolute; bottom: 0; right: 0; width: 70px; height: 70px; background: radial-gradient(circle, rgba(0,245,196,.06), transparent); pointer-events: none; }
+  .project-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+  .project-type { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--accent2); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .75rem; }
+  .project-name { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .6rem; }
+  .project-desc { font-size: .83rem; color: #94a3b8; line-height: 1.65; }
+  .project-link { display: inline-flex; align-items: center; gap: .4rem; font-size: .72rem; color: var(--accent); text-decoration: none; margin-top: .9rem; font-family: 'Space Mono', monospace; }
+  .project-link:hover { color: var(--text); }
+
+  /* THESIS */
+  #thesis { background: var(--surface); }
+  .thesis-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 2rem 2.5rem; max-width: 800px; border-left: 3px solid var(--accent); }
+  .thesis-label { font-family: 'Space Mono', monospace; font-size: .68rem; color: var(--accent); letter-spacing: .2em; margin-bottom: .75rem; }
+  .thesis-title { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 1rem; line-height: 1.4; }
+  .thesis-meta { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .thesis-stat { font-family: 'Space Mono', monospace; font-size: .75rem; color: var(--muted); }
+  .thesis-stat span { color: var(--accent2); font-weight: 700; }
+  .thesis-desc { font-size: .88rem; color: #94a3b8; line-height: 1.7; }
+
+  /* CERTIFICATIONS */
+  #certifications { background: var(--bg); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.9rem; }
+
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .cert-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .cert-logo {
+    width: 40px; height: 40px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    flex-shrink: 0;
+    overflow: hidden;
+    letter-spacing: -0.03em;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .cert-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
+
+  /* brand fallback colors */
+  .logo-crowdstrike { background: #1a1a2e; color: #F96424; border: 1px solid rgba(249,100,36,.3); }
+  .logo-isc2        { background: #001a3c; color: #00a651; border: 1px solid rgba(0,166,81,.3); }
+  .logo-ec          { background: #1a0000; color: #e31e24; border: 1px solid rgba(227,30,36,.3); }
+  .logo-qualys      { background: #00162d; color: #0070c0; border: 1px solid rgba(0,112,192,.3); }
+  .logo-fcc         { background: #002d00; color: #0a0a23; border: 1px solid rgba(10,10,35,.5); background: #006400; color: #fff; }
+  .logo-iso         { background: #001f3f; color: #4fc3f7; border: 1px solid rgba(79,195,247,.3); }
+  .logo-trec        { background: #1a1a1a; color: #ccc; border: 1px solid rgba(200,200,200,.2); }
+  .logo-apisec      { background: #0d0d2b; color: #7b61ff; border: 1px solid rgba(123,97,255,.3); }
+  .logo-redteam     { background: #2a0000; color: #ff4444; border: 1px solid rgba(255,68,68,.3); }
+  .logo-skillfront  { background: #1a1000; color: #f59e0b; border: 1px solid rgba(245,158,11,.3); }
+
+  .cert-info { flex: 1; }
+  .cert-name { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; line-height: 1.35; }
+  .cert-issuer { font-size: 0.7rem; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+  /* PROFESSIONAL DEVELOPMENT */
+  #training { background: var(--surface); }
+  .training-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+  .training-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.4rem 1.6rem; display: flex; align-items: center; gap: 1.1rem; transition: all .2s; position: relative; overflow: hidden; }
+  .training-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--accent3), var(--accent2)); opacity: 0; transition: opacity .2s; }
+  .training-card:hover { border-color: rgba(124,58,237,.35); transform: translateX(4px); }
+  .training-card:hover::before { opacity: 1; }
+  .training-icon-box { width: 44px; height: 44px; border-radius: 8px; background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.2); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
+  .training-name { font-size: .88rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+  .training-cat { font-size: .68rem; color: var(--accent3); font-family: 'Space Mono', monospace; margin-top: .25rem; letter-spacing: .05em; }
+
+  /* LEADERSHIP */
+  #leadership { background: var(--bg); }
+  .leadership-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.25rem; }
+  .leader-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.6rem; transition: all .2s; position: relative; overflow: hidden; }
+  .leader-card::after { content: ''; position: absolute; bottom: 0; right: 0; width: 70px; height: 70px; background: radial-gradient(circle, rgba(124,58,237,.08), transparent); pointer-events: none; }
+  .leader-card:hover { border-color: var(--accent3); transform: translateY(-3px); }
+  .leader-period { font-family: 'Space Mono', monospace; font-size: .68rem; color: var(--accent3); margin-bottom: .65rem; }
+  .leader-role { font-size: .92rem; font-weight: 700; color: var(--text); margin-bottom: .65rem; line-height: 1.4; }
+  .leader-detail { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+  .leader-link { display: inline-flex; align-items: center; gap: .4rem; font-size: .72rem; color: var(--accent); text-decoration: none; margin-top: .65rem; font-family: 'Space Mono', monospace; }
+  .leader-link:hover { color: var(--text); }
+
+  /* CONTACT */
+  #contact { text-align: center; background: var(--surface); padding: 7rem 4rem; }
+  .contact-grid { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; }
+  .contact-link { display: flex; align-items: center; gap: .7rem; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: .9rem 1.5rem; color: var(--text); text-decoration: none; font-size: .82rem; font-family: 'Space Mono', monospace; transition: all .2s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--glow); }
+
+  footer { text-align: center; padding: 1.75rem; border-top: 1px solid var(--border); font-size: .72rem; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+  /* FADE */
+  .fade-in { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    #contact { padding: 5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">AS_</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#leadership">Community</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Cybersecurity Professional · Bangladesh</div>
+    <h1>
+      <span class="name-main">Avijit</span>
+      <span class="name-accent">Sen</span>
+    </h1>
+    <p class="hero-bio">
+      Dedicated cybersecurity enthusiast with deep expertise in Endpoint Security, Network Security, Digital Forensics & Security Awareness. Currently securing digital infrastructure at BRAC Bank Limited.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View Experience</a>
+      <a href="https://www.linkedin.com/in/avijit-sen-140/" target="_blank" class="btn btn-secondary">LinkedIn →</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-number">4+</div><div class="stat-label">Years in Security</div></div>
+      <div><div class="stat-number">20+</div><div class="stat-label">Certifications</div></div>
+      <div><div class="stat-number">25+</div><div class="stat-label">Community Events</div></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hack-scene">
+      <div class="badge badge-1">✓ Threat Neutralized</div>
+      <div class="badge badge-3">⟳ XDR Active</div>
+      <div class="terminal-window">
+        <div class="terminal-bar">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+          <span class="terminal-title">avijit@brac-security — bash</span>
+        </div>
+        <div class="terminal-body">
+          <span class="t-line"><span class="t-prompt">▶ </span><span class="t-cmd">nmap -sV --script vuln 10.0.0.0/24</span></span>
+          <span class="t-line"><span class="t-ok">  [+] Host 10.0.0.14 — open: 22, 443</span></span>
+          <span class="t-line"><span class="t-warn">  [!] CVE-2023-4911 — severity: HIGH</span></span>
+          <span class="t-line">&nbsp;</span>
+          <span class="t-line"><span class="t-prompt">▶ </span><span class="t-cmd">crowdstrike-falcon --scan --deep</span></span>
+          <span class="t-line"><span class="t-info">  [*] Scanning endpoints (247/247)...</span></span>
+          <span class="t-line"><span class="t-ok">  [+] 0 threats detected. All clear.</span></span>
+          <span class="t-line">&nbsp;</span>
+          <span class="t-line"><span class="t-prompt">▶ </span><span class="t-cmd">forensic-analysis --target ws-049</span></span>
+          <span class="t-line"><span class="t-info">  [*] Extracting memory artifacts...</span></span>
+          <span class="t-line"><span class="t-ok">  [+] Report saved → /reports/ws-049.json</span></span>
+          <span class="t-line">&nbsp;</span>
+          <span class="t-line"><span class="t-prompt">▶ </span><span class="t-cmd">pentest --target 192.168.1.0/24</span></span>
+          <span class="t-line"><span class="t-ok">  [+] Network perimeter: SECURED</span></span>
+          <span class="t-line"><span class="t-prompt">▶ </span><span class="t-cursor"></span></span>
+        </div>
+      </div>
+      <div class="badge badge-2">⚡ ISO 27001 Auditor</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">What I Do</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="skills-grid">
+    <div class="skill-card fade-in"><div class="skill-icon">🔬</div><div class="skill-name">Digital Forensics</div></div>
+    <div class="skill-card fade-in"><div class="skill-icon">🎯</div><div class="skill-name">Penetration Testing</div></div>
+    <div class="skill-card fade-in"><div class="skill-icon">🔭</div><div class="skill-name">Vulnerability Management & Response</div></div>
+    <div class="skill-card fade-in"><div class="skill-icon">📋</div><div class="skill-name">Security Audits</div></div>
+    <div class="skill-card fade-in"><div class="skill-icon">🗺️</div><div class="skill-name">Security Frameworks</div></div>
+    <div class="skill-card fade-in"><div class="skill-icon">⚙️</div><div class="skill-name">Security Tool Administration</div></div>
+    <div class="skill-card fade-in"><div class="skill-icon">🌐</div><div class="skill-name">Network Security</div></div>
+    <div class="skill-card fade-in"><div class="skill-icon">🎓</div><div class="skill-name">Security Awareness Training</div></div>
+    <div class="skill-card fade-in"><div class="skill-icon">🐍</div><div class="skill-name">Python · C/C++ · JavaScript</div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--surface);">
+  <div class="section-tag">Career Path</div>
+  <div class="section-title">Experience</div>
+  <div class="timeline">
+    <div class="timeline-item fade-in">
+      <div class="timeline-date">Feb 2023 — Present</div>
+      <div class="timeline-role">Associate Manager, System Security & Risks</div>
+      <div class="timeline-org">Information Security · BRAC Bank Limited</div>
+      <ul class="timeline-list">
+        <li>XDR Project Deployment — Configuration, Policy Settings, Troubleshooting, Detection Monitoring & Response</li>
+        <li>Regularly manage XDR, EVMS, HDE, Email Security and other Security Tools</li>
+        <li>Digital forensic analysis on suspected workstations</li>
+        <li>Regular Vulnerability Assessment and Penetration Testing</li>
+        <li>System Risk Assessment & coordinated several Technology Projects</li>
+        <li>Working with Regulatory, PCI-DSS and ISO audits</li>
+      </ul>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-date">Feb 2022 — Jan 2023</div>
+      <div class="timeline-role">Young Leader — Management Trainee Officer</div>
+      <div class="timeline-org">BRAC Bank Limited</div>
+      <ul class="timeline-list">
+        <li>Completed various trainings and cross-functional projects as a Management Trainee</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">Work & Builds</div>
+  <div class="section-title">Projects</div>
+  <div class="projects-grid">
+    <div class="project-card fade-in">
+      <div class="project-type">🔒 Security / XDR</div>
+      <div class="project-name">CrowdStrike Falcon Deployment</div>
+      <div class="project-desc">Led XDR solution deployment for BRAC Bank — sensor installation, configuration, policy deployment, and continuous detection management across the enterprise environment.</div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-type">🔐 Security Research</div>
+      <div class="project-name">IoT Database Security Algorithm</div>
+      <div class="project-desc">Designed a novel security algorithm combining Diffie-Hellman and AES for securing IoT databases and enabling encrypted data transfer and messaging.</div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-type">🌍 Web Development</div>
+      <div class="project-name">MSL CUET Website</div>
+      <div class="project-desc">Full-stack development and ongoing maintenance of the official website for the Material Science Research Group at CUET.</div>
+      <a href="https://mslcuet.com/index.php" target="_blank" class="project-link">↗ Visit Site</a>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-type">🤖 Embedded Systems</div>
+      <div class="project-name">Smart Gesture-Controlled Car</div>
+      <div class="project-desc">Robotic car controlled via hand gestures using MPU6050 3-axis accelerometer & gyroscope. Applications in surveillance, military, and wheelchair control.</div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-type">🤖 Robotics</div>
+      <div class="project-name">Line Follower Robot Car (LFR)</div>
+      <div class="project-desc">Autonomous robot that follows lines and avoids obstacles, built for a competition at IUT. Applicable in industrial automation and guidance systems.</div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-type">📡 IoT</div>
+      <div class="project-name">Wireless Noticeboard</div>
+      <div class="project-desc">Bluetooth-controlled digital noticeboard operable wirelessly via mobile phone. Designed for offices, hospitals, and public spaces.</div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-type">🌡️ IoT / Hardware</div>
+      <div class="project-name">Smart Fan & Smart Charger</div>
+      <div class="project-desc">Smart fan with auto speed control via temperature sensing, and a smart charger with auto-turnoff, battery % display, and overload protection.</div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-type">🌐 Web App</div>
+      <div class="project-name">Weather Checker & Quote Machine</div>
+      <div class="project-desc">Browser-based apps — real-time weather checker with location detection, and a random quote generator built with JavaScript.</div>
+    </div>
+  </div>
+</section>
+
+<!-- THESIS -->
+<section id="thesis" style="background: var(--surface);">
+  <div class="section-tag">Academic Research</div>
+  <div class="section-title">Undergraduate Thesis</div>
+  <div class="thesis-card fade-in">
+    <div class="thesis-label">📡 ANTENNA ENGINEERING · CUET · 2019</div>
+    <div class="thesis-title">Design and Simulation of a Partial Ground Wideband Antenna for X Band Frequency</div>
+    <div class="thesis-meta">
+      <div class="thesis-stat">Resonant Freq: <span>11.05 GHz</span></div>
+      <div class="thesis-stat">Gain: <span>5.79 dBi</span></div>
+      <div class="thesis-stat">Directivity: <span>7.15 dBi</span></div>
+    </div>
+    <div class="thesis-desc">A partial ground microstrip patch antenna featuring multiple slots that produce different resonating frequencies. Designed and simulated for X band frequency applications with high gain and directivity performance.</div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-tag">Credentials</div>
+  <div class="section-title">Certifications</div>
+  <div class="certs-grid">
+
+    <!-- CrowdStrike -->
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-crowdstrike">
+        <img src="https://logo.clearbit.com/crowdstrike.com" alt="CrowdStrike"
+          onerror="this.parentElement.innerHTML='CS'; this.parentElement.style.fontSize='0.75rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">Certified CrowdStrike Falcon Administrator (CCFA200)</div><div class="cert-issuer">CrowdStrike</div></div>
+    </div>
+
+    <!-- ISC2 -->
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-isc2">
+        <img src="https://logo.clearbit.com/isc2.org" alt="ISC2"
+          onerror="this.parentElement.innerHTML='ISC²'; this.parentElement.style.fontSize='0.65rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">Certified in Cybersecurity (CC)</div><div class="cert-issuer">ISC2</div></div>
+    </div>
+
+    <!-- TRECCERT -->
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-trec">TREC</div>
+      <div class="cert-info"><div class="cert-name">ISO/IEC 27001 Lead Auditor</div><div class="cert-issuer">TRECCERT</div></div>
+    </div>
+
+    <!-- APIsec University -->
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-apisec">
+        <img src="https://logo.clearbit.com/apisecuniversity.com" alt="APIsec"
+          onerror="this.parentElement.innerHTML='API'; this.parentElement.style.fontSize='0.65rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">APIsec Certified Practitioner</div><div class="cert-issuer">APIsec University</div></div>
+    </div>
+
+    <!-- Red Team Leaders -->
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-redteam">RTL</div>
+      <div class="cert-info"><div class="cert-name">Certified Cybersecurity Educator Professional (CCEP)</div><div class="cert-issuer">Red Team Leaders</div></div>
+    </div>
+
+    <!-- SkillFront -->
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-skillfront">
+        <img src="https://logo.clearbit.com/skillfront.com" alt="SkillFront"
+          onerror="this.parentElement.innerHTML='SF'; this.parentElement.style.fontSize='0.65rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">ISO/IEC 27001:2022 Information Security Associate</div><div class="cert-issuer">SkillFront</div></div>
+    </div>
+
+    <!-- EC-Council ×4 -->
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-ec">
+        <img src="https://logo.clearbit.com/eccouncil.org" alt="EC-Council"
+          onerror="this.parentElement.innerHTML='EC'; this.parentElement.style.fontSize='0.65rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">Ethical Hacking Essentials (EHE)</div><div class="cert-issuer">EC-Council</div></div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-ec">
+        <img src="https://logo.clearbit.com/eccouncil.org" alt="EC-Council"
+          onerror="this.parentElement.innerHTML='EC'; this.parentElement.style.fontSize='0.65rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">Network Defense Essentials (NDE)</div><div class="cert-issuer">EC-Council</div></div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-ec">
+        <img src="https://logo.clearbit.com/eccouncil.org" alt="EC-Council"
+          onerror="this.parentElement.innerHTML='EC'; this.parentElement.style.fontSize='0.65rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">SQL Injection Attacks</div><div class="cert-issuer">EC-Council</div></div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-ec">
+        <img src="https://logo.clearbit.com/eccouncil.org" alt="EC-Council"
+          onerror="this.parentElement.innerHTML='EC'; this.parentElement.style.fontSize='0.65rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">Introduction to Dark Web, Anonymity & Cryptocurrency</div><div class="cert-issuer">EC-Council</div></div>
+    </div>
+
+    <!-- Qualys ×3 -->
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-qualys">
+        <img src="https://logo.clearbit.com/qualys.com" alt="Qualys"
+          onerror="this.parentElement.innerHTML='Q'; this.parentElement.style.fontSize='1rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">Vulnerability Management Detection & Response</div><div class="cert-issuer">Qualys</div></div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-qualys">
+        <img src="https://logo.clearbit.com/qualys.com" alt="Qualys"
+          onerror="this.parentElement.innerHTML='Q'; this.parentElement.style.fontSize='1rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">Cybersecurity Asset Management (CSAM)</div><div class="cert-issuer">Qualys</div></div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-qualys">
+        <img src="https://logo.clearbit.com/qualys.com" alt="Qualys"
+          onerror="this.parentElement.innerHTML='Q'; this.parentElement.style.fontSize='1rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">PCI Compliance</div><div class="cert-issuer">Qualys</div></div>
+    </div>
+
+    <!-- FreeCodeCamp ×2 -->
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-fcc">
+        <img src="https://logo.clearbit.com/freecodecamp.org" alt="fCC"
+          onerror="this.parentElement.innerHTML='fCC'; this.parentElement.style.fontSize='0.65rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">JavaScript Algorithms and Data Structures</div><div class="cert-issuer">freeCodeCamp</div></div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-logo logo-fcc">
+        <img src="https://logo.clearbit.com/freecodecamp.org" alt="fCC"
+          onerror="this.parentElement.innerHTML='fCC'; this.parentElement.style.fontSize='0.65rem'">
+      </div>
+      <div class="cert-info"><div class="cert-name">Responsive Web Design</div><div class="cert-issuer">freeCodeCamp</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROFESSIONAL DEVELOPMENT -->
+<section id="training" style="background: var(--surface);">
+  <div class="section-tag">Professional Development</div>
+  <div class="section-title">Training & Workshops</div>
+  <div class="training-grid">
+    <div class="training-card fade-in">
+      <div class="training-icon-box">🔭</div>
+      <div><div class="training-name">Tenable Security Center Specialist</div><div class="training-cat">Vulnerability Management</div></div>
+    </div>
+    <div class="training-card fade-in">
+      <div class="training-icon-box">📧</div>
+      <div><div class="training-name">FCP – FortiMail 7.4 Administrator</div><div class="training-cat">Email Security</div></div>
+    </div>
+    <div class="training-card fade-in">
+      <div class="training-icon-box">🤝</div>
+      <div><div class="training-name">Interpersonal & Negotiation Excellence</div><div class="training-cat">Leadership & Soft Skills</div></div>
+    </div>
+    <div class="training-card fade-in">
+      <div class="training-icon-box">🌐</div>
+      <div><div class="training-name">Mastering DNSSEC: Building a Trusted DNS Infrastructure</div><div class="training-cat">Network Security</div></div>
+    </div>
+    <div class="training-card fade-in">
+      <div class="training-icon-box">🏦</div>
+      <div><div class="training-name">Cyber Security & Fraud Prevention in Banks for IT Officials</div><div class="training-cat">Banking Security</div></div>
+    </div>
+    <div class="training-card fade-in">
+      <div class="training-icon-box">🛡️</div>
+      <div><div class="training-name">Forcepoint DLP Solution Administration & Troubleshooting</div><div class="training-cat">Data Loss Prevention</div></div>
+    </div>
+    <div class="training-card fade-in">
+      <div class="training-icon-box">💾</div>
+      <div><div class="training-name">Trellix Hard Disk Encryption (HDE) Administration</div><div class="training-cat">Endpoint Security</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="section-tag">Beyond Work</div>
+  <div class="section-title">Leadership & Community</div>
+  <div class="leadership-grid">
+    <div class="leader-card fade-in">
+      <div class="leader-period">2013 — Present</div>
+      <div class="leader-role">Founding Member & Joint Secretary — SCEPTRE WELFARE ORGANIZATION</div>
+      <div class="leader-detail">Organized 25+ programs to help underprivileged people across Bangladesh.</div>
+      <a href="https://www.facebook.com/sceptre.bangladesh" target="_blank" class="leader-link">↗ View Page</a>
+    </div>
+    <div class="leader-card fade-in">
+      <div class="leader-period">2018 — 2019</div>
+      <div class="leader-role">General Secretary — Khulna Divisional Association, CUET</div>
+      <div class="leader-detail">Led the divisional student association at university level.</div>
+    </div>
+    <div class="leader-card fade-in">
+      <div class="leader-period">2019</div>
+      <div class="leader-role">Organizer & Finance Lead — ETE Engineering Fest</div>
+      <div class="leader-detail">Managed organization and finances for the Electronics & Telecommunications Engineering Fest.</div>
+    </div>
+    <div class="leader-card fade-in">
+      <div class="leader-period">2019</div>
+      <div class="leader-role">Volunteer — ICECCE 2019</div>
+      <div class="leader-detail">Volunteered at the International Conference on Electrical, Communication and Computer Engineering.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <div class="section-title">Let's Connect</div>
+  <p style="color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.75; font-size:.92rem;">
+    Open to collaborations, security discussions, and new opportunities. Reach out through any channel below.
+  </p>
+  <div class="contact-grid">
+    <a href="mailto:avijitkl16@gmail.com" class="contact-link">✉️ avijitkl16@gmail.com</a>
+    <a href="tel:+8801753663919" class="contact-link">📞 +880 1753 663919</a>
+    <a href="https://www.linkedin.com/in/avijit-sen-140/" target="_blank" class="contact-link">💼 LinkedIn</a>
+    <a href="https://github.com/avijitsen" target="_blank" class="contact-link">💻 GitHub</a>
+  </div>
+</section>
+
+<footer>&copy; 2026 Avijit Sen — Cybersecurity Professional · Bangladesh</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 70);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
